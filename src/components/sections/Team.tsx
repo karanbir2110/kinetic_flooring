@@ -5,13 +5,8 @@ const team = {
   eyebrow: "The Minds Behind KARM",
   intro: "We are final-year engineering students who asked one simple question:",
   statement: "What if the footsteps around us could power the future?",
-  // Mobile: each phrase sits on its own centred, balanced block.
-  // Desktop (sm and up): the phrases join into one centred, balanced paragraph.
-  paragraph: [
-    "What began as curiosity became a mission to challenge conventional thinking and turn an overlooked possibility into reality.",
-    "Driven by engineering, experimentation, and a willingness to rethink the ordinary,",
-    "we are committed to building solutions that move beyond ideas and create real-world value.",
-  ],
+  paragraph:
+    "What began as curiosity became a mission to challenge conventional thinking and turn an overlooked possibility into reality. Driven by engineering, experimentation, and a willingness to rethink the ordinary, we are committed to building solutions that move beyond ideas and create real-world value.",
   closing:
     "KARM is our first step towards a bigger ambition: turning overlooked possibilities into meaningful impact.",
 };
@@ -31,15 +26,12 @@ export default function Team() {
 
       <div className="mx-auto mt-10 max-w-4xl text-center sm:mt-14">
         <Reveal>
-          <p className="mx-auto flex max-w-4xl flex-col items-center gap-1 text-center text-base leading-relaxed text-paper-dim sm:block sm:text-balance sm:text-2xl">
-            {team.paragraph.map((line, i) => (
-              <span
-                key={i}
-                className="block w-full text-balance text-center sm:inline sm:w-auto"
-              >
-                {line}{" "}
-              </span>
-            ))}
+          {/* Newspaper-style block: straight left + right edges, last line centred */}
+          <p
+            lang="en"
+            className="mx-auto w-full max-w-3xl text-justify text-base leading-relaxed text-paper-dim [hyphens:auto] [text-align-last:center] [text-justify:inter-word] [text-wrap:pretty] sm:text-2xl"
+          >
+            {team.paragraph}
           </p>
         </Reveal>
 

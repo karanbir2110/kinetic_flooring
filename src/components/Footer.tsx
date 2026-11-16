@@ -47,7 +47,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 sm:mt-12 border-t border-hairline pt-6 text-xs text-muted sm:text-base sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} {brand.name} · {brand.tagline}</span>
-          <span className="mono tracking-[0.14em]">Prototype-stage figures shown for engineering context.</span>
+          <span className="mono tracking-[0.14em]"></span>
         </div>
       </div>
     </footer>
