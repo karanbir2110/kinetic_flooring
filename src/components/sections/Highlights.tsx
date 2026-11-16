@@ -63,10 +63,12 @@ const highlights: { title: string; body: string; badge: ReactNode }[] = [
 ];
 
 /**
- * Lets long dotted titles (INVITE.ENGAGE.CONNECT) wrap after each full stop
- * instead of overflowing on narrow columns / mid-size screens.
+ * Dotted titles with no spaces (INVITE.ENGAGE.CONNECT) wrap after each full
+ * stop. Normal titles ("Sustainability, Experienced") are left alone so they
+ * wrap at spaces and stay centred inside their column.
  */
 function withBreaks(text: string): ReactNode {
+  if (/\s/.test(text) || !text.includes(".")) return text;
   const parts = text.split(/(?<=\.)/);
   return parts.map((part, i) => (
     <span key={i} className="whitespace-nowrap">
@@ -88,7 +90,7 @@ export default function Highlights() {
             <Reveal
               key={item.title}
               delay={i * 90}
-              className="flex min-w-0 flex-col items-center gap-3 px-1 py-2 text-center sm:gap-4 sm:px-2"
+              className="flex w-full min-w-0 flex-col items-center justify-start gap-3 px-1 py-2 text-center sm:gap-4 sm:px-2"
             >
               {/* circular badge */}
               <span
@@ -98,11 +100,11 @@ export default function Highlights() {
                 {item.badge}
               </span>
 
-              <h3 className="font-display text-[length:clamp(1rem,1.6vw,1.125rem)] font-semibold leading-tight tracking-tight text-paper break-words">
+              <h3 className="font-display text-[length:clamp(1rem,1.6vw,1.125rem)] font-semibold text-balance text-center leading-tight tracking-tight text-paper">
                 {withBreaks(item.title)}
               </h3>
 
-              <p className="max-w-[16rem] text-[length:clamp(0.875rem,1.4vw,0.9375rem)] leading-snug text-paper-dim">
+              <p className="mx-auto max-w-[16rem] text-balance text-center text-[length:clamp(0.875rem,1.4vw,0.9375rem)] leading-snug text-paper-dim">
                 {item.body}
               </p>
             </Reveal>

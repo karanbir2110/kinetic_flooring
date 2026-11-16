@@ -47,7 +47,7 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
         scrolled || open
           ? "border-b border-hairline bg-ink"
-          : "border-b border-transparent bg-transparent"
+          : "border-b border-transparent bg-ink/95 backdrop-blur-md"
       }`}
     >
       <div className="shell">
@@ -96,8 +96,8 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-t border-hairline bg-ink transition-[max-height] duration-300 lg:hidden ${
-          open ? "max-h-[80vh] overflow-y-auto" : "max-h-0"
+        className={`overflow-hidden bg-ink transition-[max-height] duration-300 lg:hidden ${
+          open ? "max-h-[80vh] overflow-y-auto border-t border-hairline" : "max-h-0"
         }`}
       >
         <nav className="shell flex flex-col gap-1 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3" aria-label="Mobile">

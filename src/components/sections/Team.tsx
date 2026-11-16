@@ -5,8 +5,12 @@ const team = {
   eyebrow: "The Minds Behind KARM",
   intro: "We are final-year engineering students who asked one simple question:",
   statement: "What if the footsteps around us could power the future?",
-  paragraphs: [
-    "What began as curiosity became a mission to challenge conventional thinking and turn an overlooked possibility into reality. Driven by engineering, experimentation, and a willingness to rethink the ordinary, we are committed to building solutions that move beyond ideas and create real-world value.",
+  // Mobile: each phrase sits on its own centred, balanced block.
+  // Desktop (sm and up): the phrases join into one centred, balanced paragraph.
+  paragraph: [
+    "What began as curiosity became a mission to challenge conventional thinking and turn an overlooked possibility into reality.",
+    "Driven by engineering, experimentation, and a willingness to rethink the ordinary,",
+    "we are committed to building solutions that move beyond ideas and create real-world value.",
   ],
   closing:
     "KARM is our first step towards a bigger ambition: turning overlooked possibilities into meaningful impact.",
@@ -26,13 +30,18 @@ export default function Team() {
       </Reveal>
 
       <div className="mx-auto mt-10 max-w-4xl text-center sm:mt-14">
-        {team.paragraphs.map((text, i) => (
-          <Reveal key={i} delay={i * 90}>
-            <p className="mx-auto max-w-4xl text-balance text-center text-base leading-relaxed text-paper-dim sm:text-2xl">
-              {text}
-            </p>
-          </Reveal>
-        ))}
+        <Reveal>
+          <p className="mx-auto flex max-w-4xl flex-col items-center gap-1 text-center text-base leading-relaxed text-paper-dim sm:block sm:text-balance sm:text-2xl">
+            {team.paragraph.map((line, i) => (
+              <span
+                key={i}
+                className="block w-full text-balance text-center sm:inline sm:w-auto"
+              >
+                {line}{" "}
+              </span>
+            ))}
+          </p>
+        </Reveal>
 
         <Reveal delay={200}>
           <div className="mt-10 rounded-2xl border border-hairline bg-ink-900 px-5 py-8 sm:mt-14 sm:px-12 sm:py-12">
