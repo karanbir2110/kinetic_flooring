@@ -1,5 +1,6 @@
 import { Section, Eyebrow } from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
+import TeamSlideshow from "@/components/sections/TeamSlideshow";
 
 const team = {
   eyebrow: "The Minds Behind KARM",
@@ -16,6 +17,14 @@ export default function Team() {
     <Section id="team" hairline={false} width="wide">
       <Reveal className="flex flex-col items-center text-center">
         <Eyebrow>{team.eyebrow}</Eyebrow>
+
+        {/* Team photo: save as public/assets/team/Our_Team.png */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/team/Our_Team.png"
+          alt="The KARM team"
+          className="mt-8 h-auto w-full max-w-4xl rounded-2xl border border-hairline sm:mt-10"
+        />
         <p className="mt-6 max-w-4xl text-pretty text-lg text-paper-dim sm:mt-8 sm:text-2xl">
           {team.intro}
         </p>
@@ -33,6 +42,11 @@ export default function Team() {
           >
             {team.paragraph}
           </p>
+        </Reveal>
+
+        {/* Photo slideshow */}
+        <Reveal className="mt-10 sm:mt-14">
+          <TeamSlideshow />
         </Reveal>
 
         <Reveal delay={200}>
