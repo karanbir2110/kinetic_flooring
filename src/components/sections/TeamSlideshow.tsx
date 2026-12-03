@@ -15,7 +15,7 @@ const slides = [
   "Getting our paper published in this book.jpeg",
   "Hard work and late night got us here.jpeg",
   "Our first showcase event.jpeg",
-  "Presenting Energy Generatinh Tiles research paper in IIT Guwahati.jpeg",
+  "Presenting Energy Generating Tiles research paper in IIT Guwahati.jpeg",
   "Presenting our paper at IIT Roorkee.jpeg",
   "Received Research Fellowship award for the tiles..jpeg",
   "Successfully generating electricity from the box.jpeg",
